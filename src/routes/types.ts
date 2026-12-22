@@ -362,8 +362,8 @@ export interface KeeperPassSummary {
     balance?: string;
     /** What is missing; absent when a charge simulation proved the shortfall. */
     shortfall?: string;
-    /** Where the shortfall is known from: the vault view or a charge simulation. */
-    reason?: "balance" | "simulation";
+    /** Where the shortfall is known from: the preflight vault check or a charge simulation. */
+    reason?: "preflight_skip" | "simulation";
     /** The simulation's refusal, for a `simulation` skip. */
     error?: string;
   }[];

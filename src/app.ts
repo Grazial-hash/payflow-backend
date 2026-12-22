@@ -489,9 +489,9 @@ export function createApp(
   // Pinned to the configured origins: the middleware reflects `Origin` only
   // when it exactly matches an entry, so a site the operator did not list
   // gets no `Access-Control-Allow-Origin` and the browser refuses the read.
-  // An empty list (`CORS_ORIGIN` unset) leaves the API same-origin only; `*`
-  // is the explicit opt-in to every origin.
-  const corsAllowed = corsOrigins(config.CORS_ORIGIN);
+  // An empty list (`CORS_ORIGINS` unset) leaves the API same-origin only; `*`
+  // is the explicit opt-in to every origin. `CORS_ORIGIN` is the legacy name.
+  const corsAllowed = corsOrigins(config.CORS_ORIGINS ?? config.CORS_ORIGIN);
   app.use(
     cors((req, callback) => {
       callback(null, {

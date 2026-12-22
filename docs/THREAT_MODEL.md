@@ -414,7 +414,7 @@ subscriber with a SEP-10 JWT and accepts only the token's own address.
   `Referrer-Policy: no-referrer`, HSTS and the cross-origin isolation headers.
   `/api/docs` adds only `worker-src 'self' blob:`, and the ReDoc bundle is
   served by the process, not a CDN.
-- **CORS.** `CORS_ORIGIN` is an exact-origin allowlist and defaults to empty,
+- **CORS.** `CORS_ORIGINS` (legacy alias `CORS_ORIGIN`) is an exact-origin allowlist and defaults to empty,
   so only a listed frontend may read the API from a browser; `*` is an
   explicit opt-in. SEP-10 paths are always `*`, as the spec requires. No route
   reads a cookie, so even a wildcard origin exposes no authenticated session.
