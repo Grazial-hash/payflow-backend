@@ -72,6 +72,9 @@ release that ships them numbers them here.
 
 ### Added
 
+- `reorgs` and `lastReorgLedger` on `/health`'s `indexer` object — count of
+  detected ledger reorganisations and the last canonical ledger kept when the
+  projection was reconciled (#236).
 - `DELETE /api/subscribers/:address/data` (also under `/api/v1`, `/api/v2` and
   the network aliases) — GDPR right to erasure in the read-side projection.
   Requires a SEP-10 JWT whose subject equals `:address`. Soft-deletes the
